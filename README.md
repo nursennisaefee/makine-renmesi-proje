@@ -27,7 +27,7 @@ analysis/    Bağımsız analiz betikleri
 | --- | --- | --- |
 | [01_veri_ve_sizinti_denetimi](notebooks/01_veri_ve_sizinti_denetimi.ipynb) | 0–1: altyapı, EDA, ikiz denetimi, k-means, bölmeler | Tamam |
 | [02_baseline_ve_klasik_modeller](notebooks/02_baseline_ve_klasik_modeller.ipynb) | 2: baseline, el yapımı öznitelikler, LR, KNN, SVM, RF, MLP, ablation, hata analizi | Tamam |
-| 03_onegitimli_gommeler (Colab) | 3: DINOv3 / SigLIP 2 / CLIP gömmeleri + klasik sınıflandırıcılar | Sırada |
+| [03_onegitimli_gommeler](notebooks/03_onegitimli_gommeler.ipynb) | 3: ResNet-50 / DINOv2 / DINOv3 / CLIP gömmeleri + LR, SVM, KNN | Yazıldı, Colab'da (T4 GPU) çalıştırılacak |
 
 ## Bölme protokolleri
 

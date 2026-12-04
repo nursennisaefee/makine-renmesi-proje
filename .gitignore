@@ -21,3 +21,6 @@ venv/
 
 # Önbellek (öznitelikler, gömmeler)
 cache/
+
+# macOS
+.DS_Store
