@@ -1,0 +1,9 @@
+tarih: 2026-12-04T16:47:27
+python: 3.13.18
+platform: Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39
+numpy: 2.5.3
+pandas: 3.0.5
+sklearn: 1.9.1
+skimage: 0.26.0
+matplotlib: 3.11.2
+PIL: 13.0.0
