@@ -1,0 +1,52 @@
+# Güneş Hücrelerinde Çatlak ve Kusur Tespiti (ELPV)
+
+Makine Öğrenmesi dersi projesi — Kocaeli Üniversitesi, Doç. Dr. Ayhan Küçükmanisa.
+
+Elektrolüminesans (EL) görüntülerinde çatlaklı ve kusurlu güneş hücrelerini tespit eden; dersteki klasik yöntemlerden (KNN, SVM, karar ağacı, MLP) güncel mimarilere (ConvNeXt, Swin, DINOv3) kadar adım adım ilerleyen, sızıntı denetimi yapılmış ve tekrarlanabilir bir sınıflandırma çalışması.
+
+![Proje planı](docs/img/plan_semasi.png)
+
+## Belgeler
+
+- **[Proje planı ve rehber](docs/PROJE_PLANI.md)** — 9 aşamalı plan, deney merdiveni, farklılaştırıcı teknikler, literatür taraması, sunum akışı, olası sorular.
+
+## Klasör yapısı
+
+```
+docs/        Proje planı ve görseller
+src/         Ortak altyapı (ortak.py): veri, etiket şemaları, degerlendir(), deney günlüğü
+notebooks/   Aşama aşama Colab notebook'ları
+splits/      Dondurulmuş bölme dosyaları (protokol A ve B) — değiştirilmez
+results/     Deney günlüğü, tablolar, grafikler (results/figures)
+analysis/    Bağımsız analiz betikleri
+```
+
+## Notebook'lar
+
+| Notebook | Aşama | Durum |
+| --- | --- | --- |
+| [01_veri_ve_sizinti_denetimi](notebooks/01_veri_ve_sizinti_denetimi.ipynb) | 0–1: altyapı, EDA, ikiz denetimi, k-means, bölmeler | Tamam |
+| [02_baseline_ve_klasik_modeller](notebooks/02_baseline_ve_klasik_modeller.ipynb) | 2: baseline, el yapımı öznitelikler, LR, KNN, SVM, RF, MLP, ablation, hata analizi | Tamam |
+| 03_onegitimli_gommeler (Colab) | 3: DINOv3 / SigLIP 2 / CLIP gömmeleri + klasik sınıflandırıcılar | Sırada |
+
+## Bölme protokolleri
+
+| | A — literatür | B — sızıntısız |
+| --- | --- | --- |
+| Test | %25, etiket × tip katmanlı, rastgele (orijinal makaleyle aynı) | %25, grup bazlı (10'luk dosya blokları + ikiz hücre grupları) |
+| İkizi eğitimde kalan poli test hücresi | %23,2 | %0 |
+
+## Hızlı başlangıç
+
+```bash
+pip install -r requirements.txt
+python analysis/elpv_eda_ikiz_denetimi.py
+```
+
+Betik ELPV etiket dağılımını, üç ikili etiket şemasındaki sınıf sayılarını ve poli hücrelerdeki ikiz (neredeyse aynı dokulu) hücre analizini yazdırır; ikiz gruplarını `results/ikiz_gruplari.csv` dosyasına kaydeder.
+
+## Veri seti ve lisans
+
+- Veri seti: [ELPV](https://github.com/zae-bayern/elpv-dataset) — 44 modülden 2.624 adet 300×300 EL hücre görüntüsü. `pip install elpv-dataset` ile yüklenir; görüntüler bu depoya eklenmez.
+- ELPV görüntüleri **CC BY-NC-SA 4.0** lisanslıdır. `docs/img/ikiz_hucre_ornekleri.png` ELPV görüntülerinden türetilmiştir ve aynı lisansa tabidir.
+- Atıf: Buerhop-Lutz vd. (2018), EU PVSEC; Deitsch vd. (2019), *Solar Energy* 185, 455–468; Deitsch vd. (2021), *Machine Vision and Applications* 32(4).

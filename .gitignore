@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Veri ve büyük dosyalar (ELPV pip ile yüklenir, depoya eklenmez)
+data/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+checkpoints/
+embeddings/
+
+# Ortam
+.env
+.venv/
+venv/
+
+# Önbellek (öznitelikler, gömmeler)
+cache/
