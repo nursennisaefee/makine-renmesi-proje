@@ -55,4 +55,4 @@ Kilitli test bir kez (A ve B). Final modeller 3 seed, ortalama ± std. Karmaşı
 - Her oturuma `git pull` ile başla. Aynı notebook'u ikimiz aynı anda düzenlemiyoruz.
 - Colab'dan sonuç göndermek: notebook sonundaki `GONDER = True` hücresi. Çıktılı notebook: **Dosya → GitHub'da bir kopya kaydet**, dosya yolu `notebooks/...`, "Colab'a bağlantı ekle" işaretsiz.
 - Colab Secrets: `GITHUB_TOKEN` (herkes kendi token'ı), `HF_TOKEN` (DINOv3 için).
-- Sunuma girecek her kaynak (özellikle hocanın 2026 makaleleri) AVESİS'ten ve makalenin kendisinden doğrulanmalı.
+- Hocanın 2026 makaleleri doğrulandı (11 Aralık): Sensors 26(21) 2026 (CLIP/LLaVA, 5 seed, Holm, bölmeler arası tweet sızıntısı) ve Biology 15(22):2088, 2026 (hedef denetimi, seed 42/43/44, işaret-değiştirme + Holm, ECE/Brier/NLL, Swin-T, kapılı füzyon). Holm testi ve kalibrasyon bu yüzden son plana geri alındı.

@@ -58,7 +58,7 @@ Başarısız müdahale de sonuçtur; olduğu gibi raporlanır (Δ yp CV F1 ve te
 |---|---|---|---|
 | 01–03 | Veri + sızıntı, klasik modeller, dondurulmuş gömmeler | **Bitti** | — |
 | 04 | İnce ayar + E3–E6 (EfficientNet-B0, DINOv2-ViT), epoch eğrileri, 3 seed | Colab GPU | ~1,5 sa |
-| 05 | Final: öğrenme eğrisi, gürültü, kararlılık, **kilitli test bir kez**, hata analizi, final tablo | Colab GPU | ~40 dk |
+| 05 | Final: öğrenme eğrisi, gürültü, kararlılık + Holm testi, kalibrasyon, **kilitli test bir kez**, hata analizi, final tablo | Colab GPU | ~40 dk |
 
 Kodlar: her notebook başında tek bir **AYARLAR** hücresi (model, seed, epoch, protokol); değiştirip "Tümünü çalıştır" yeterli. Ortak kod `src/` içinde.
 
@@ -76,7 +76,28 @@ Hoca derste şunu söyledi: doğruluk düşük olabilir, önemli olan **ne yapt�
 3. **Savunma rehberi (`docs/SAVUNMA.md`).** Hocanın derste saydığı her başlığa, kendi verimizle 2–3 cümlelik cevap: hangi veri, girdi/çıktı, deney tasarımı, veriyi nasıl ayırdık, test kümesi nasıl kullanıldı, metrikler ve neden, karşılaştırma yöntemleri, normalizasyon, parametre ayarı, baseline, std/sapma, accuracy/F1/precision/recall, ilk-orta-son değişiklikler, parametre değiştikçe başarı, karışıklık matrisi, öğrenme eğrileri, hata analizi. Her başlıkta ders PDF'indeki ilgili kavrama ve kodda nerede olduğuna gönderme.
 4. **Canlı değişiklik provası.** Olası istekler ("k'yı 15 yap", "ölçeklemeyi kapat", "test oranını %20 yap", "seed'i değiştir", "eşiği 0,3 yap") için hangi satırın değişeceği ve sonucun ne yöne gitmesinin beklendiği.
 
-## 9. Takvim
+## 9. Son kontrol (11 Aralık): bütün kaynaklarla karşılaştırma
+
+**Not dağılımı (ders PDF'i, hafta 1–2, "Suggested assessment rubric")** ve karşılığımız:
+
+| Ölçüt | Ağırlık | Bizde |
+|---|---|---|
+| Problem tanımı ve veri seti gerekçesi | %15 | RQ1–3, ELPV lisansı (CC BY-NC-SA 4.0), literatür boşluğu |
+| EDA ve ön işleme | %20 | NB01: etiket dağılımı, mono/poli, ikiz denetimi; normalizasyon ve öznitelik çıkarımı |
+| Baseline ve model karşılaştırması | %25 | Çoğunluk + kural tabanlı baseline; en az 3 model ailesi; aynı katlar |
+| Değerlendirme ve hata analizi | %20 | CV ± std, kilitli test, karışıklık matrisi, hata görüntüleri, gruplara göre recall |
+| Notebook kalitesi ve tekrar üretilebilirlik | %10 | Sabit seed, `surumler.txt`, AYARLAR hücresi, her bölümde açıklama ("notebook bir laboratuvar raporudur") |
+| Sunum ve yorum | %10 | 16 slayt, konuşmacı notları, bireysel savunma |
+
+**Ders PDF'indeki "classifier reporting checklist" (hafta 4–5):** veri sayıları ve oranlar ✓, bölme stratejisi ve sızıntı riski ✓, katın içinde ön işleme ✓, hiperparametre + seed + yazılım sürümü ✓, **her iki sınıf için** P/R/F1 (eklenecek: `classification_report`) ✓, **eşik değeri ve doğrulama ölçütü** (E6) ✓, belirsizlik: CV skorları / aralıklar ✓.
+
+**Hocanın 2026 makaleleri (doğrulandı):** Sensors 2026 (CLIP/LLaVA; 5 seed, Holm düzeltmeli testler, bölmeler arası sızıntı bulgusu) ve Biology 2026 (hedef/etiket denetimi; seed 42/43/44; işaret-değiştirme testi + Holm; ECE/Brier/NLL; Swin-T; kapılı füzyon). İkisi de bizim ikiz hücre bulgumuzun aynısını yapıyor: **veri setindeki gizli sorunu bulup düzeltilmiş protokolle yeniden değerlendirme.** Bu yüzden NB05'e geri eklendi:
+- **Eşli test + Holm düzeltmesi:** Modeller arası farkın şans olup olmadığı (3 seed × 5 kat). Hocanın örnek sunumundaki "küçük farklar üstünlük kanıtlamaz" cümlesinin sayısal karşılığı.
+- **Kalibrasyon:** ECE ve Brier zaten hesaplanıyor; güvenilirlik diyagramı eklenecek.
+
+**Düzeltilen yanlış:** `PROJE_PLANI.md` içindeki 2018 GLCM + SVM bildirisi yanlış makaleye (2022 J. Intell. Manuf.) bağlanmıştı; düzeltildi.
+
+## 10. Takvim
 
 | Tarih | İş | Kim |
 |---|---|---|

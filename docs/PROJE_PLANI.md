@@ -151,7 +151,7 @@ Doç. Dr. Ayhan Küçükmanisa'nın 31 dergi makalesi ve 35 bildirisi var ([AVES
 
 | Yıl | Çalışma | Teknik | Projemiz için anlamı |
 | --- | --- | --- | --- |
-| 2018 | [LCD piksel hatası – GLCM + SVM](https://link.springer.com/article/10.1007/s10845-020-01704-9) (IMASCON) | Elle tasarlanmış doku öznitelikleri + SVM | Klasik ML baseline'ımız bunun aynısı olmalı |
+| 2018 | LCD piksel hatası – GLCM + SVM (IMASCON 2018, bildiri) | Elle tasarlanmış doku öznitelikleri + SVM | Klasik ML baseline'ımız bunun aynısı olmalı |
 | 2018 | Gömülü platformda derin öğrenme ile yol çatlağı tespiti (ICCVIP) | CNN, gömülü cihaz | Hoca çatlak problemini biliyor; hız/FPS sorabilir |
 | 2019 | LCD TV piksel hatası – uyarlamalı eşikleme (SIU) | Klasik görüntü işleme | Ön işleme basamağı olarak göstermeli |
 | 2021 | [LCD piksel hatası – sığ CNN](https://avesis.kocaeli.edu.tr/yayin/17def84e-b069-42dc-8f34-1d39b88ab738/lcd-pixel-defect-detection-using-shallow-cnn-based-approach) (INISTA) | Sıfırdan küçük CNN | Kendi CNN'imiz = bu basamak |
