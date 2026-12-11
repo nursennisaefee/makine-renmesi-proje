@@ -27,11 +27,18 @@ def kucult(goruntuler, boyut):
     return torch.cat(parcalar).round().clamp(0, 255).to(torch.uint8)
 
 
+def clahe_uygula(goruntuler, clip_limit=0.01):
+    """CLAHE (bölgesel kontrast eşitleme): her hücrenin ince çatlak ve koyu bölgelerini belirginleştirir."""
+    from skimage.exposure import equalize_adapthist
+    return np.stack([(equalize_adapthist(g, clip_limit=clip_limit) * 255).round().astype(np.uint8) for g in goruntuler])
+
+
 class HucreVeri(torch.utils.data.Dataset):
     """Bir hücre görüntüsü ve etiketi döndürür; istenirse veri artırma uygular."""
 
-    def __init__(self, X, y, idx, artirma=False):
+    def __init__(self, X, y, idx, artirma=False, parlaklik=False):
         self.X, self.y, self.idx, self.artirma = X, torch.as_tensor(y, dtype=torch.float32), np.asarray(idx), artirma
+        self.parlaklik = parlaklik
 
     def __len__(self):
         return len(self.idx)
@@ -45,6 +52,10 @@ class HucreVeri(torch.utils.data.Dataset):
             x = torch.rot90(x, int(torch.randint(4, (1,))), dims=(1, 2))
             if torch.rand(1).item() < 0.5:
                 x = torch.flip(x, dims=(2,))
+        if self.parlaklik:
+            # Pozlama farklarını taklit: kontrast ve parlaklık rastgele ±%20
+            kontrast, parlak = 0.8 + 0.4 * torch.rand(1).item(), 0.8 + 0.4 * torch.rand(1).item()
+            x = ((x - x.mean()) * kontrast + x.mean() * parlak).clamp(0, 1)
         return x, self.y[j]
 
 
@@ -137,7 +148,8 @@ def egit(model, X, y, egitim_idx, dogrulama_idx, ayar, cihaz):
     """
     ortak.tohum_ayarla(ayar["seed"])
     uretec = torch.Generator().manual_seed(ayar["seed"])
-    dl_e = torch.utils.data.DataLoader(HucreVeri(X, y, egitim_idx, ayar["artirma"]), batch_size=ayar["batch"],
+    dl_e = torch.utils.data.DataLoader(HucreVeri(X, y, egitim_idx, ayar["artirma"], ayar.get("parlaklik", False)),
+                                       batch_size=ayar["batch"],
                                        shuffle=True, drop_last=True, generator=uretec,
                                        num_workers=ayar.get("isci", 2), pin_memory=(cihaz == "cuda"))
     dl_d = None if dogrulama_idx is None else torch.utils.data.DataLoader(
