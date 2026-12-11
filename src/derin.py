@@ -64,8 +64,37 @@ class Siniflandirici(nn.Module):
         return self.bas(self.ileri(self.govde, x)).squeeze(1)
 
 
+class SigCNN(nn.Module):
+    """Sıfırdan eğitilen küçük CNN: 4 blok (konv. 3×3 → BatchNorm → ReLU → maks. havuzlama), sonra küresel ortalama."""
+
+    def __init__(self, kanallar=(32, 64, 128, 256)):
+        super().__init__()
+        katmanlar, onceki = [], 3
+        for k in kanallar:
+            katmanlar += [nn.Conv2d(onceki, k, 3, padding=1, bias=False), nn.BatchNorm2d(k),
+                          nn.ReLU(inplace=True), nn.MaxPool2d(2)]
+            onceki = k
+        self.ag = nn.Sequential(*katmanlar, nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Dropout(0.3))
+        self.cikis = kanallar[-1]
+
+    def forward(self, x):
+        return self.ag(x)
+
+
 def model_olustur(ad, onegitimli=True, hf_token=None):
-    """ad: 'efficientnet_b0' | 'dinov2_vit' | 'dinov3_vit'. onegitimli=False yalnızca hızlı deneme içindir."""
+    """ad: 'sig_cnn' | 'vgg19' | 'efficientnet_b0' | 'dinov2_vit' | 'dinov3_vit'.
+
+    onegitimli=False yalnızca hızlı deneme içindir (sığ CNN her durumda sıfırdan başlar).
+    """
+    if ad == "sig_cnn":
+        govde = SigCNN()
+        return Siniflandirici(govde, govde.cikis, lambda g, x: g(x))
+    if ad == "vgg19":                                                       # orijinal ELPV makalesinin modeli
+        import torchvision
+        w = torchvision.models.VGG19_Weights.IMAGENET1K_V1 if onegitimli else None
+        m = torchvision.models.vgg19(weights=w)
+        govde = nn.Sequential(m.features, m.avgpool, nn.Flatten(), *list(m.classifier.children())[:-1])
+        return Siniflandirici(govde, 4096, lambda g, x: g(x))
     if ad == "efficientnet_b0":
         import torchvision
         w = torchvision.models.EfficientNet_B0_Weights.IMAGENET1K_V1 if onegitimli else None
@@ -112,9 +141,10 @@ def egit(model, X, y, egitim_idx, dogrulama_idx, ayar, cihaz):
     dl_d = torch.utils.data.DataLoader(HucreVeri(X, y, dogrulama_idx), batch_size=64, num_workers=ayar.get("isci", 2))
     model = model.to(cihaz)
 
-    # Gövdeye küçük öğrenme oranı (önceden öğrenileni bozmamak için), yeni başa 10 katı.
+    # Önceden eğitilmiş gövdeye küçük öğrenme oranı (öğrenileni bozmamak için), yeni başa bas_carpani katı.
+    # Sıfırdan eğitilen modelde (sığ CNN) bas_carpani = 1.
     opt = torch.optim.AdamW([{"params": model.govde.parameters(), "lr": ayar["lr"]},
-                             {"params": model.bas.parameters(), "lr": ayar["lr"] * 10}],
+                             {"params": model.bas.parameters(), "lr": ayar["lr"] * ayar.get("bas_carpani", 10)}],
                             weight_decay=ayar["weight_decay"])
     adim, isinma = ayar["epoch"] * len(dl_e), len(dl_e)                    # 1 epoch ısınma, sonra kosinüs azalma
     plan = torch.optim.lr_scheduler.LambdaLR(
