@@ -67,11 +67,21 @@ Kodlar: her notebook başında tek bir **AYARLAR** hücresi (model, seed, epoch,
 0 Başlık · 1 Problem + RQ'lar · 2 Veri + EDA (ikiz bulgusu) · 3 Deney düzeni · 4 Baseline + model aileleri · 5 Müdahaleler · 6 Model karşılaştırma tablosu (CV F1 ± std, test acc, test F1, hata sayısı) · 7 Müdahalelerin etkisi · 8 Parametre duyarlılığı · 9 Öğrenme eğrileri · 10 Gürbüzlük · 11 Kararlılık · 12 Hata analizi · 13 Grup bazında hatalar · 14 Sonuç + sınırlılıklar · Yedek: kaynaklar + bireysel savunma soruları.
 Her slaytta konuşmacı notu ve süre. Rapor: IEEE konferans şablonu (LaTeX, Overleaf'te açılır), aynı bölümler.
 
-## 8. Takvim
+## 8. Hocanın vurgusu: sonuç değil, süreç ve anlatım
+
+Hoca derste şunu söyledi: doğruluk düşük olabilir, önemli olan **ne yaptığınız, nasıl uyguladığınız ve nasıl anlattığınız**. Sunumda **kodu değiştirip yeniden çalıştırmamızı** isteyebilir. Bu yüzden:
+
+1. **Canlı çalıştırılabilir sunum notebook'u (`notebooks/00_sunum_demo.ipynb`).** CPU'da, GPU'suz, **2–3 dakikada** baştan sona çalışacak. Önceden çıkarılmış öznitelikleri ve gömmeleri (repoya küçük `.npz` olarak konacak) okur. Ana tabloyu, parametre eğrilerini, karışıklık matrisini ve hata örneklerini yeniden üretir. En üstte tek bir **AYARLAR** hücresi olacak: model, k, C, γ, PCA bileşeni, ölçekleme açık/kapalı, protokol, seed, eşik, test oranı. Derin modellerin eğitimi uzun sürdüğü için onların sonuçları kaydedilmiş tahminlerden okunur; istenirse Colab'da kısa epoch'la yeniden eğitilebilir.
+2. **Kod sade ve anlaşılır olacak.** Türkçe yorumlar, kısa fonksiyonlar; ekibin satır satır açıklayamayacağı teknik kullanılmayacak.
+3. **Savunma rehberi (`docs/SAVUNMA.md`).** Hocanın derste saydığı her başlığa, kendi verimizle 2–3 cümlelik cevap: hangi veri, girdi/çıktı, deney tasarımı, veriyi nasıl ayırdık, test kümesi nasıl kullanıldı, metrikler ve neden, karşılaştırma yöntemleri, normalizasyon, parametre ayarı, baseline, std/sapma, accuracy/F1/precision/recall, ilk-orta-son değişiklikler, parametre değiştikçe başarı, karışıklık matrisi, öğrenme eğrileri, hata analizi. Her başlıkta ders PDF'indeki ilgili kavrama ve kodda nerede olduğuna gönderme.
+4. **Canlı değişiklik provası.** Olası istekler ("k'yı 15 yap", "ölçeklemeyi kapat", "test oranını %20 yap", "seed'i değiştir", "eşiği 0,3 yap") için hangi satırın değişeceği ve sonucun ne yöne gitmesinin beklendiği.
+
+## 9. Takvim
 
 | Tarih | İş | Kim |
 |---|---|---|
 | 11–13 Ara | NB04 yazılır → Colab'da çalıştırılır | Claude yazar, ekip çalıştırır |
 | 14–16 Ara | NB05 yazılır → Colab'da çalıştırılır (test burada bir kez açılır) | Claude yazar, ekip çalıştırır |
-| 17–20 Ara | IEEE rapor + 16 slayt + konuşmacı notları | Claude taslak, ekip düzeltir |
-| 21 Ara → sunum | Bireysel savunma provası (soru listesi) | Ekip |
+| 17–18 Ara | Sunum demo notebook'u (CPU, 2–3 dk) + SAVUNMA.md | Claude |
+| 19–21 Ara | IEEE rapor + 16 slayt + konuşmacı notları | Claude taslak, ekip düzeltir |
+| 22 Ara → sunum | Bireysel savunma + canlı kod değişikliği provası | Ekip |
