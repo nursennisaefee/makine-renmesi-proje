@@ -131,14 +131,17 @@ def egit(model, X, y, egitim_idx, dogrulama_idx, ayar, cihaz):
     """Bir modeli eğitir; doğrulama kaybı en düşük epoch'un ağırlıklarına geri döner (erken durdurma).
 
     ayar: seed, lr, epoch, batch, weight_decay, sabir, artirma (bool), sinif_agirligi (bool), isci (DataLoader)
-    Döndürür: epoch geçmişi (DataFrame), en iyi epoch, o epoch'taki doğrulama olasılıkları.
+    dogrulama_idx=None: son eğitim. Doğrulama yok; tam ayar['epoch'] kadar eğitilir, son ağırlıklar kalır
+    (epoch sayısı daha önce doğrulamada seçilmiş olmalı).
+    Döndürür: epoch geçmişi (DataFrame), en iyi epoch, o epoch'taki doğrulama olasılıkları (son eğitimde None).
     """
     ortak.tohum_ayarla(ayar["seed"])
     uretec = torch.Generator().manual_seed(ayar["seed"])
     dl_e = torch.utils.data.DataLoader(HucreVeri(X, y, egitim_idx, ayar["artirma"]), batch_size=ayar["batch"],
                                        shuffle=True, drop_last=True, generator=uretec,
                                        num_workers=ayar.get("isci", 2), pin_memory=(cihaz == "cuda"))
-    dl_d = torch.utils.data.DataLoader(HucreVeri(X, y, dogrulama_idx), batch_size=64, num_workers=ayar.get("isci", 2))
+    dl_d = None if dogrulama_idx is None else torch.utils.data.DataLoader(
+        HucreVeri(X, y, dogrulama_idx), batch_size=64, num_workers=ayar.get("isci", 2))
     model = model.to(cihaz)
 
     # Önceden eğitilmiş gövdeye küçük öğrenme oranı (öğrenileni bozmamak için), yeni başa bas_carpani katı.
@@ -172,6 +175,9 @@ def egit(model, X, y, egitim_idx, dogrulama_idx, ayar, cihaz):
             olcek.update()
             plan.step()
             toplam, n = toplam + kayip.item() * len(yb), n + len(yb)
+        if dl_d is None:                                                    # son eğitim: doğrulama yok
+            gecmis.append({"epoch": ep, "egitim_kayip": toplam / n, "sure_sn": round(time.time() - t0, 1)})
+            continue
         p_d, kayip_d = tahmin(model, dl_d, cihaz)
         m = ortak.degerlendir(y[dogrulama_idx], p_d)
         gecmis.append({"epoch": ep, "egitim_kayip": toplam / n, "dogrulama_kayip": kayip_d,
@@ -183,8 +189,17 @@ def egit(model, X, y, egitim_idx, dogrulama_idx, ayar, cihaz):
             sabir += 1
             if sabir >= ayar["sabir"]:
                 break
+    if dl_d is None:
+        return pd.DataFrame(gecmis), ayar["epoch"], None
     model.load_state_dict(en_iyi[1])
     return pd.DataFrame(gecmis), en_iyi[2], en_iyi[3]
+
+
+def olasilik(model, X, idx, cihaz, batch=64):
+    """Verilen hücreler için kusur olasılıkları (X: kucult çıktısı, uint8)."""
+    y_bos = np.zeros(len(X), dtype=np.float32)
+    dl = torch.utils.data.DataLoader(HucreVeri(X, y_bos, idx), batch_size=batch)
+    return tahmin(model, dl, cihaz)[0]
 
 
 def esik_sec(y, p, hedef_recall=0.90):

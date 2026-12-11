@@ -30,6 +30,7 @@ analysis/    Bağımsız analiz betikleri
 | [02_baseline_ve_klasik_modeller](notebooks/02_baseline_ve_klasik_modeller.ipynb) | 2: baseline, el yapımı öznitelikler, LR, KNN, SVM, RF, MLP, ablation, hata analizi | Tamam |
 | [03_onegitimli_gommeler](notebooks/03_onegitimli_gommeler.ipynb) | 3: ResNet-50 / DINOv2 / DINOv3 / CLIP gömmeleri + LR, SVM, KNN | Tamam (DINOv3 HF onayı bekleniyor) |
 | [04_ince_ayar](notebooks/04_ince_ayar.ipynb) (Colab, T4 ~1,5 sa) | 4: sığ CNN, VGG-19 (yalnız makalenin tarifi), EfficientNet-B0, DINOv2 ViT (+ DINOv3 erişim varsa); E3 ince ayar → E4 + artırma → E5 + sınıf ağırlığı → E6 + eşik; 3 seed | Tamam: en iyi DINOv2 E5 (doğrulama F1 0,893, recall 0,851) |
+| [05_final_degerlendirme](notebooks/05_final_degerlendirme.ipynb) (Colab, T4 ~50 dk) | 5: öğrenme eğrisi, 3 seed × 5 kat kararlılık + Holm, **kilitli test (A ve B)**, kalibrasyon, gürültü gürbüzlüğü, hata analizi | Yazıldı, Colab'da çalıştırılacak |
 
 ## Bölme protokolleri
 
