@@ -8,6 +8,7 @@ Elektrolüminesans (EL) görüntülerinde çatlaklı ve kusurlu güneş hücrele
 
 ## Belgeler
 
+- **[SON PLAN (11 Aralık) — buradan başlayın](docs/SON_PLAN.md)** — hocanın örnek projesine göre güncel plan, basit özet, not dağılımı, takvim.
 - **[Proje planı ve rehber](docs/PROJE_PLANI.md)** — 9 aşamalı plan, deney merdiveni, farklılaştırıcı teknikler, literatür taraması, sunum akışı, olası sorular.
 
 ## Klasör yapısı

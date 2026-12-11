@@ -5,6 +5,27 @@ Ana ilkesi: **"Aynı koşullarda kontrollü karşılaştırma; yeni algoritma id
 Teslimler: **IEEE formatında rapor + çalıştırılabilir Python + metrikler/tahminler/grafikler + sunum.**
 Her ekip üyesi bütün hattı anlatabilmeli; hoca her öğrenciye ayrı soru soracak.
 
+## 0. Basit anlatım (ekip için özet)
+
+Bilgisayara güneş paneli hücre fotoğrafına bakıp **"çatlak var mı, yok mu?"** dedirtmeyi öğretiyoruz. Farklı yöntemleri sırayla deneyip hangisinin daha iyi bildiğini ölçüyoruz.
+
+**Bitenler**
+1. **Hiç düşünmeyen model:** Her hücreye "sağlam" diyor. %69 tutturuyor ama hiç çatlak bulamıyor; alt çizgimiz.
+2. **Elle yazılmış kurallar:** "Uzun koyu çizgi varsa çatlak." %76.
+3. **Klasik makine öğrenmesi:** Fotoğraftan çizgi, doku ve koyuluk ölçümleri → KNN, SVM, Random Forest. En iyisi %85.
+4. **Hazır akıllı göz:** Milyonlarca fotoğrafla önceden eğitilmiş DINOv2'nin gördükleri + basit model. %89, şimdilik en iyisi.
+- **Bulgumuz:** Veri setinde neredeyse aynı "ikiz" hücreler var. Biri eğitimde, ikizi testte olursa model kopya çekmiş olur. Bunu engelleyen adil bir sınav düzeni (protokol B) kurduk.
+
+**Sıradakiler**
+5. Akıllı gözü bizim fotoğraflarla biraz daha eğitmek (ince ayar).
+6. Fotoğrafları döndürüp çevirerek çoğaltmak (veri artırma).
+7. Çatlaklara daha çok önem verdirmek; az oldukları için kaçırılıyorlar (sınıf ağırlığı).
+8. Karar sınırını ayarlamak: model "%30 eminim" dese bile "çatlak" saymak gibi (eşik).
+
+Her adımda tek bir şey değişiyor ve "işe yaradı mı?" diye ölçülüyor.
+
+**En sondaki kontroller:** daha az veriyle başarı, bozuk/gürültülü fotoğrafta başarı, sonuçların tutarlılığı (şans mı?), hangi hücrelerde neden yanıldığı, ve hiç görülmemiş test fotoğraflarıyla tek seferlik final sınavı. Sonra rapor ve sunum.
+
 ## 1. Araştırma soruları
 
 - **RQ1:** Sızıntısız protokolde hangi model ailesi en iyi? El yapımı öznitelik + klasik model / dondurulmuş temel model (DINOv2, CLIP) / ince ayarlı derin model.
