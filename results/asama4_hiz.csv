@@ -1,0 +1,9 @@
+Unnamed: 0,model,cihaz,parametre (milyon),ms / görüntü
+0,sig_cnn,cuda,0.4,1.0
+1,sig_cnn,cpu,0.4,60.6
+2,vgg19,cuda,139.6,14.3
+3,vgg19,cpu,139.6,499.8
+4,efficientnet_b0,cuda,4.0,9.4
+5,efficientnet_b0,cpu,4.0,43.6
+6,dinov2_vit,cuda,86.6,21.6
+7,dinov2_vit,cpu,86.6,601.0
