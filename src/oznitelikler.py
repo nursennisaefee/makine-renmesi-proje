@@ -23,6 +23,17 @@ from skimage.measure import label
 from skimage.morphology import skeletonize, remove_small_objects
 from skimage.transform import probabilistic_hough_line
 
+
+def _kucukleri_sil(ikili, en_fazla):
+    """En fazla `en_fazla` pikselden oluşan bileşenleri siler; scikit-image'in eski ve yeni sürümlerinde aynı sonuç.
+
+    Yeni sürüm (>= 0.26) max_size=n ile "<= n olanları sil"; eski sürüm min_size=n+1 ile "< n+1 olanları sil".
+    """
+    try:
+        return remove_small_objects(ikili, max_size=en_fazla)
+    except TypeError:
+        return remove_small_objects(ikili, min_size=en_fazla + 1)
+
 BOYUT = 150          # çatlak/doku öznitelikleri için çalışma çözünürlüğü
 KENAR = 8            # hücre kenarı maskesi (piksel)
 
@@ -58,7 +69,7 @@ def catlak_ozellikleri(a, maske):
     for t in (0.02, 0.03, 0.05):
         o[f"r_oran_{t}"] = (R > t).mean()
 
-    B = remove_small_objects(R > 0.03, max_size=20)
+    B = _kucukleri_sil(R > 0.03, 20)
     S = skeletonize(B)
     etiket_, n = label(S, return_num=True, connectivity=2)
     boylar = np.bincount(etiket_.ravel())[1:] if n else np.array([0])
