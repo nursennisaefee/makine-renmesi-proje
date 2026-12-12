@@ -1,0 +1,13 @@
+tarih: 2026-12-12T11:39:15
+python: 3.13.18
+platform: Linux-6.6.159+-x86_64-with-glibc2.39
+numpy: 2.4.6
+pandas: 2.2.3
+sklearn: 1.6.1
+skimage: 0.25.2
+matplotlib: 3.10.0
+PIL: 13.0.0
+torch: 2.14.1+cu130
+torchvision: 0.29.1+cu130
+timm: 1.0.31
+transformers: 5.24.1
