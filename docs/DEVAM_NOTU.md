@@ -1,58 +1,28 @@
-# Devam notu (4 Aralık 2026, akşam)
+# Devam notu (17 Aralık 2026)
 
-## Durum
-- **Aşama 0–2 bitti:** `notebooks/01` (veri, ikiz hücre sızıntı denetimi, bölmeler) ve `notebooks/02` (baseline + klasik modeller). En iyi klasik model Random Forest: A'da accuracy 0,848 / F1 0,715; B'de 0,830 / 0,676.
-- **Aşama 3 bitti (DINOv3 hariç):** `notebooks/03_onegitimli_gommeler.ipynb`, Colab T4. Dondurulmuş gömmeler + LR / SVM / KNN, aynı bölmeler ve CV.
-  - En iyisi **DINOv2 + lojistik regresyon**: A'da accuracy 0,888 / F1 0,810; B'de 0,869 / 0,790. CLIP ona çok yakın, ResNet-50 arada, el yapımı en altta.
-  - A → B düşüşü yalnızca el yapımı öznitelikler ve ResNet-50'de std'den büyük; DINOv2 ve CLIP'te std'nin altında.
-  - DINOv3 atlandı: HuggingFace erişim onayı bekleniyor. Onay gelince Colab Secrets'a `HF_TOKEN` eklenip notebook yeniden çalıştırılır; diğer gömmeler Drive'daki önbellekten okunur, yalnız DINOv3 hesaplanır.
-- Test seti hâlâ kilitli (Aşama 7'ye kadar açılmayacak).
+## Durum: bütün deneyler bitti (Aşama 0–5)
 
-## Planda yapılan sadeleştirme (4 Aralık)
-Ölçüt: her teknik hocanın ders slaytlarına, kendi yayınlarına (2018 GLCM+SVM, 2021 sığ CNN, 2022 gerçek zamanlı tespit, 2025 ViT) ya da veride gözlenen bir soruna dayanmalı ve ikimiz tarafından 2–3 cümleyle anlatılabilmeli.
-
-**Çıkarıldı:** bilgi damıtma, ONNX/INT8, Holm testi, konformal tahmin, aktif öğrenme, SigLIP 2, Swin, ConvNeXt, sıcaklık ölçekleme, focal loss, label smoothing, Mixup/CutMix.
-
-## Aşama 4 — İnce ayar (`notebooks/04_derin_ogrenme.ipynb`, Colab GPU)
-| Model | Gerekçe |
-|---|---|
-| Sığ CNN (sıfırdan, 3–4 konv. blok) | Hocanın 2021 LCD sığ CNN çalışması; Hafta 12 |
-| EfficientNet-B0 (ImageNet, ince ayar) | Transfer öğrenme (Hafta 13–14); hafif, gerçek zamanlı kullanıma uygun |
-| ViT-B/16, DINOv3 ağırlıklarıyla (yoksa DINOv2 ViT-B/14) | Hocanın 2025 transformer çalışması; Aşama 3'teki dondurulmuş sonuçla doğrudan "dondurulmuş vs. ince ayar" karşılaştırması |
-| (vakit kalırsa) VGG-19 | Orijinal makalenin %88,42'sini yeniden üretme |
-
-Eğitim yalnızca eğitim kümesinde; model seçimi bölme dosyasındaki `dogrulama` alt kümesiyle. Her modelde eğitim/doğrulama kayıp ve F1 eğrileri. Geçilecek çıta: DINOv2 + LR (A'da F1 0,810, accuracy 0,888).
-
-## Aşama 5 — İyileştirme merdiveni (en iyi 1–2 model, her seferinde tek değişiklik)
-Kurallar: kararlar **B protokolünün doğrulama kümesinde** verilir; her deneme 3 seed (42, 43, 44); kazanç seed std'sinden büyük değilse "denendi, katkısı yok" yazılır; denemeler önce hızlı EfficientNet-B0'da, kazanan tarif sonra ViT'de doğrulanır.
-
-| # | Adım | Çözdüğü sorun |
+| Notebook | İçerik | Ana sonuç |
 |---|---|---|
-| 5.0 | Temel tarif + öğrenme oranı denemesi (1e-3 / 3e-4 / 1e-4), eğitim/doğrulama eğrileri, erken durdurma | Aşırı öğrenme (ders slayt 40) |
-| 5.1 | Çözünürlük 224 → 300 | İnce mikroçatlakların küçültmede kaybolması |
-| 5.2 | CLAHE açık/kapalı | EL görüntülerinde düşük kontrast (hocanın 2019 eşikleme çizgisi) |
-| 5.3 | Veri artırma: 90° döndürme + çevirme → + hafif parlaklık/kontrast | Az veri; etiketi bozmayan dönüşümler (orijinal makale de 90° döndürme kullanmış) |
-| 5.4 | Sınıf ağırlığı | Kusurlu sınıf azınlıkta (slayt 27, 41) |
-| 5.5 | Belirsiz etiketler: 0,33 / 0,67 yumuşak hedef olarak | 401 belirsiz hücre; literatürdeki boşluk |
-| 5.6 | TTA (döndürme/çevirme ortalaması) | Eğitimsiz, maliyetsiz kazanç |
-| 5.7 | Ensemble: sığ CNN + EfficientNet + ViT + el yapımı RF; önce hata çakışma tablosu | Modeller farklı hücrelerde yanılıyorsa birleştirme kazandırır |
-| 5.8 | Eşik: doğrulama PR eğrisinde "recall ≥ 0,90 iken en yüksek precision" | Çatlağı kaçırmak yanlış alarmdan pahalı (slayt 48, 59) |
+| 01 | Veri, ikiz hücre sızıntı denetimi, bölmeler | Poli hücrelerin %28,4'ünün ikizi var; rastgele bölmede poli test hücrelerinin ~%23'ü ikizini eğitimde buluyor → sızıntısız protokol B |
+| 02 | Baseline + klasik modeller (LR, KNN, SVM, DT/RF, MLP) | En iyi RF: CV accuracy 0,848 (A) / 0,830 (B); recall ~0,61 |
+| 03 | Dondurulmuş gömmeler (ResNet-50, DINOv2, CLIP) + LR/SVM/KNN | En iyi DINOv2 + LR: CV F1 0,810 (A) / 0,790 (B) |
+| 04 | İnce ayar: sığ CNN, VGG-19, EfficientNet-B0, DINOv2; E3–E8 | En iyi DINOv2 E5 (artırma + sınıf ağırlığı): doğrulama F1 0,893; CLAHE (E8) her modelde zararlı |
+| 05 | **Kilitli test (bir kez)**, öğrenme eğrisi, kararlılık + Holm, kalibrasyon, gürültü, hata analizi | Test (B, 660 hücre): DINOv2 E5 accuracy 0,916, F1 0,866 ± 0,002, recall 0,857; A'da 0,902 (Deitsch CNN %88,42) |
 
-Sunumda 3 slayt: ablation tablosu, merdiven grafiği (%88,42 çizgisiyle), PR eğrisi + seçilen eşikte karmaşıklık matrisi. Cümle kalıbı: "şunu değiştirdik → recall şu kadar arttı → bedeli precision'da şu kadar".
+- Test kümesi NB05'te **bir kez** açıldı; bundan sonra hiçbir model seçimi değiştirilmeyecek.
+- Bütün tablolar `results/`, grafikler `results/figures/` (01–26), koşular `results/deney_gunlugu.csv` içinde. Aşama 4 satırları NB04 notebook çıktısından alındı (F1, recall, en iyi epoch); her koşunun tam metrikleri `asama4_ozet.csv` ve `asama5_test_tum.csv` dosyalarında.
+- 4 Aralık'taki sadeleştirmede çıkarılan Holm testi ve kalibrasyon (ECE/Brier), hocanın 2026 makalelerinde kullanıldığı doğrulanınca NB05'e geri eklendi. Sıcaklık ölçekleme, bilgi damıtma, Swin/ConvNeXt/SigLIP 2 kullanılmadı.
+- DINOv3 HuggingFace erişimi alınamadığı için kullanılmadı.
 
-## Aşama 6–7 — Final
-Kilitli test bir kez (A ve B). Final modeller 3 seed, ortalama ± std. Karmaşıklık matrisi, ROC/PR, hata analizi, Grad-CAM (çatlağa mı busbara mı bakıyor), mono/poli alt grupları.
+## Kalan işler
 
-## Takvim (sunum ~15. hafta)
-| Tarih | İş |
-|---|---|
-| 4–10 Aralık | Aşama 3'e DINOv3 + Aşama 4 eğitimleri |
-| 11–17 Aralık | Aşama 5 iyileştirmeleri |
-| 18–24 Aralık | Kilitli test + hata analizi + Grad-CAM |
-| 25 Aralık – sunum | Slaytlar + hocanın sorularına hazırlık |
+1. **IEEE raporu** (dil, sayfa sınırı ve şablon hocadan öğrenilecek; varsayılan: Word, IEEE iki sütun, ~6 sayfa).
+2. **16 slaytlık sunum** (hocanın örnek sunumunun yapısı; konuşmacı notları ve süreler).
+3. **Demo notebook** (`00_sunum_demo.ipynb`, GPU'suz, birkaç dakikada; AYARLAR hücresiyle canlı değişiklik) ve **savunma rehberi** (`docs/SAVUNMA.md`: her bölüm için ne / neden / nasıl / grafik okuma, terim sözlüğü, olası sorular).
+4. Ekip olarak bölüm bölüm prova.
 
-## Çalışma düzeni
-- Her oturuma `git pull` ile başla. Aynı notebook'u ikimiz aynı anda düzenlemiyoruz.
-- Colab'dan sonuç göndermek: notebook sonundaki `GONDER = True` hücresi. Çıktılı notebook: **Dosya → GitHub'da bir kopya kaydet**, dosya yolu `notebooks/...`, "Colab'a bağlantı ekle" işaretsiz.
-- Colab Secrets: `GITHUB_TOKEN` (herkes kendi token'ı), `HF_TOKEN` (DINOv3 için).
-- Hocanın 2026 makaleleri doğrulandı (11 Aralık): Sensors 26(21) 2026 (CLIP/LLaVA, 5 seed, Holm, bölmeler arası tweet sızıntısı) ve Biology 15(22):2088, 2026 (hedef denetimi, seed 42/43/44, işaret-değiştirme + Holm, ECE/Brier/NLL, Swin-T, kapılı füzyon). Holm testi ve kalibrasyon bu yüzden son plana geri alındı.
+## Kaynak notu: hocanın 2026 makaleleri (17 Aralık'ta yeniden doğrulandı)
+
+- Küçükmanisa A., Kilimci Z. H., Duvar R., Dinçer E., "Image–Morphometric Learning for ZooScan Object Size Classification: Source-Verified Target Auditing and Fusion Reanalysis", *Biology* 15(22):2088, 2026. DOI 10.3390/biology15222088 — https://www.mdpi.com/2079-7737/15/22/2088
+- Mohmand H., Kilimci Z. H., Küçükmanisa A., "Systematic Evaluation of CLIP, LLM2CLIP, and LLaVA-Enhanced CLIP for Multimodal Disaster Classification", *Sensors* 26(21), 2026. DOI 10.3390/s26217047 — AVESİS: https://avesis.kocaeli.edu.tr/yayin/64662bc9-68ec-42dd-958a-d9ae7f9015c4/systematic-evaluation-of-clip-llm2clip-and-llava-enhanced-clip-for-multimodal-disaster-classification
