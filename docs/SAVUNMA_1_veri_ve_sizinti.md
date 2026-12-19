@@ -1,4 +1,6 @@
 # Savunma rehberi · Bölüm 1: Veri ve sızıntı denetimi (NB01)
+> **19 Aralık güncellemesi:** Proje 3 modele sadeleştirildi (SVM, EfficientNet-B0, DINOv2). Notebook artık `notebooks/01_veri_ve_bolme.ipynb`; **9. bölüm (k-means) sunumdan ve notebook'tan çıkarıldı**, bu rehberde atlayın. Diğer bölümler geçerli.
+
 
 Dosya: `notebooks/01_veri_ve_sizinti_denetimi.ipynb` · Sunumdaki yeri: slayt 1–3 (problem, veri, deney tasarımı)
 

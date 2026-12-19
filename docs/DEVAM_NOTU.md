@@ -1,3 +1,13 @@
+# 19 Aralık güncellemesi: proje 3 modele sadeleştirildi
+
+- Sunulan modeller: **SVM** (el yapımı öznitelikler), **EfficientNet-B0** ve **DINOv2** (ince ayar). Gerekçe: ekip her şeyi derinlemesine anlatabilsin; hoca 3 model istedi.
+- Yeni notebook'lar: `01_veri_ve_bolme` (eski 01'in k-means'siz hâli), `02_svm` (yerelde çalıştırıldı), `03_derin_modeller` (GPU yoksa `results/asama4_ozet.csv` okur), `04_final_test` (kayıtlı test olasılıklarından), `00_sunum_demo` (3 model).
+- Eski notebook'lar ve grafikler `ekler/` klasöründe (silinmedi).
+- Yeni sonuç dosyaları: `results/svm_grid_B.csv`, `svm_cv_ozet.csv`, `svm_cv_katlar.csv`, `svm_oznitelik_gruplari.csv`, `derin_dogrulama_ozet.csv`, `final_test_3model.csv`. Grafikler 01–22.
+- Sıradaki: SVM'den başlayarak ekiple adım adım öğrenme; sonra rapor ve 16 slaytlık sunum.
+
+---
+
 # Devam notu (17 Aralık 2026)
 
 ## Durum: bütün deneyler bitti (Aşama 0–5)
