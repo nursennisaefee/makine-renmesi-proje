@@ -22,9 +22,9 @@ Orijinal makale (Deitsch vd., 2019, rastgele bölme): SVM %82,44, CNN %88,42. Bi
 | [02_svm](notebooks/02_svm.ipynb) | El yapımı öznitelikler (HOG, LBP, GLCM, çatlak, koyu alan, yoğunluk), baseline, SVM C × γ araması, eğitim/doğrulama ve öğrenme eğrileri, öznitelik grupları | Hayır (~10 dk) |
 | [03_derin_modeller](notebooks/03_derin_modeller.ipynb) | EfficientNet-B0 ve DINOv2 ince ayarı; kontrollü deneyler E3–E8 (artırma, sınıf ağırlığı, eşik, parlaklık, CLAHE); epoch eğrileri | Eğitim için evet (Colab T4); GPU yoksa kayıtlı sonuçları okur |
 | [04_final_test](notebooks/04_final_test.ipynb) | Kilitli test: karşılaştırma, sınıf bazında P/R/F1, karışıklık matrisleri, ROC/PR, eşik, kalibrasyon, gürültü, kararlılık, hata analizi, A/B kıyası | Hayır |
-| [00_sunum_demo](notebooks/00_sunum_demo.ipynb) | Sunumda canlı: bir test hücresi seçip üç modelin kararını gösterme; eğitilmiş DINOv2 ile canlı tahmin | Hayır |
+| [00_sunum_demo](notebooks/00_sunum_demo.ipynb) | Test hücrelerinde üç modelin kararı; SVM, karar eşiği ve ikiz bulma ayarlarının etkisi; kaydedilmiş DINOv2 ile tahmin | Hayır |
 
-**Canlı değişiklik için en hızlı yer:** `02_svm.ipynb` içindeki `AYARLAR` hücresi (C, γ, sınıf ağırlığı). CPU'da birkaç dakikada yeniden çalışır.
+SVM'de denenen C, γ ve sınıf ağırlığı değerleri `02_svm.ipynb` içindeki `AYARLAR` hücresinde.
 
 ## Bölme protokolleri
 
@@ -36,12 +36,12 @@ Orijinal makale (Deitsch vd., 2019, rastgele bölme): SVM %82,44, CNN %88,42. Bi
 ## Klasör yapısı
 
 ```
-notebooks/   Projenin dört adımı + sunum demosu
+notebooks/   Projenin dört adımı + demo
 src/         Ortak kod: ortak.py (veri, etiket, değerlendirme), oznitelikler.py (el yapımı öznitelikler), derin.py (derin model eğitimi)
 splits/      Dondurulmuş bölme dosyaları (A ve B), değiştirilmez
 results/     Sonuç tabloları ve grafikler (results/figures)
 docs/        Plan, savunma rehberi
-ekler/       Projenin ilk, geniş sürümündeki ek deneyler (KNN, karar ağacı, Random Forest, MLP, ResNet/CLIP gömmeleri, VGG-19, sığ CNN). Sunumda kullanılmıyor; "başka ne denediniz?" sorusu için saklandı.
+ekler/       Projenin ilk, geniş sürümündeki ek deneyler (KNN, karar ağacı, Random Forest, MLP, ResNet/CLIP gömmeleri, VGG-19, sığ CNN). Ana karşılaştırmanın dışında tutuldu.
 ```
 
 ## Kurulum
