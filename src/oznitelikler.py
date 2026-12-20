@@ -4,7 +4,7 @@ El yapımı öznitelikler (Aşama 2; Aşama 5'teki füzyonda tekrar kullanılır
 Gruplar (sütun ön ekleri):
   hog_     Yönlü gradyan histogramı (HOG): kenar/çizgi yapısı
   lbp_     Yerel ikili örüntü (LBP), üç ölçek: doku
-  glcm_    Gri seviye eş-oluşum matrisi (GLCM): doku istatistikleri (hocanın 2018 LCD çalışmasındaki öznitelik)
+  glcm_    Gri seviye eş-oluşum matrisi (GLCM): doku istatistikleri
   catlak_  Çatlağa özgü: Sato sırt filtresi + iskelet + Hough çizgileri + yön enerjisi
   koyu_    Elektriksel olarak kopmuş koyu bölgeler
   yog_     Genel yoğunluk istatistikleri
